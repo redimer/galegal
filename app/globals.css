@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-slate-50 text-slate-900; }
+.container { @apply max-w-6xl mx-auto px-4; }
+.card { @apply bg-white shadow rounded p-4; }
+.input { @apply border rounded px-3 py-2 w-full; }
+.btn { @apply px-3 py-2 rounded bg-blue-600 text-white disabled:bg-slate-400; }

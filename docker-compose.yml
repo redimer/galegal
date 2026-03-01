@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: galegal
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/galegal
+      NEXTAUTH_SECRET: dev-secret
+      NEXTAUTH_URL: http://localhost:3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./data/uploads:/data/uploads
+    depends_on:
+      - postgres
+    command: bash -lc "npm install && npm run db:push && npm run seed && npm run dev"
+
+  worker:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/galegal
+      NEXTAUTH_SECRET: dev-secret
+      NEXTAUTH_URL: http://localhost:3000
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./data/uploads:/data/uploads
+    depends_on:
+      - postgres
+    command: bash -lc "npm install && npm run db:push && npm run worker"
+
+volumes:
+  pgdata:
